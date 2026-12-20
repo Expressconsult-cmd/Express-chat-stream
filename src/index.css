@@ -1,0 +1,319 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+}
+
+@keyframes overlay-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes overlay-wipe-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes overlay-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ticker-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ticker-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes l3-slide-left-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes l3-wipe-reveal-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes l3-fade-up-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes priority-alert-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes page-fade-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stage-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes l3-light-sweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes l3-emblem-halo {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.045);
+    filter: brightness(1.16);
+  }
+}
+
+@keyframes l3-bar-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 6px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes l3-accent-glide {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(6px, 0, 0);
+    opacity: 1;
+  }
+}
+
+.animate-overlay-slide {
+  animation: overlay-slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-overlay-wipe {
+  animation: overlay-wipe-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-overlay-pop {
+  animation: overlay-pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-l3-slide-left {
+  animation: l3-slide-left-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-l3-wipe-reveal {
+  animation: l3-wipe-reveal-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-l3-fade-up {
+  animation: l3-fade-up-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.l3-animated-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: l3-light-sweep 4.4s ease-in-out infinite;
+}
+
+.l3-animated-emblem {
+  animation: l3-emblem-halo 3.2s ease-in-out infinite;
+}
+
+.l3-animated-sub {
+  animation: l3-bar-pop 460ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.l3-animated-accent-glide {
+  animation: l3-accent-glide 3.4s ease-in-out infinite;
+}
+
+.animate-priority-flash {
+  animation: priority-alert-flash 1.4s ease-in-out infinite;
+}
+
+.animate-ticker-scroll {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee var(--ticker-duration, 28s) linear infinite;
+}
+
+.animate-ticker-scroll-reverse {
+  display: flex;
+  width: max-content;
+  animation: ticker-marquee-reverse var(--ticker-duration, 28s) linear infinite;
+}
+
+.animate-page-rise {
+  animation: page-fade-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-rise-delay {
+  animation: page-fade-rise 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-stage-float {
+  animation: stage-float 7s ease-in-out infinite;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.checkerboard-bg {
+  background-color: #101520;
+  background-image:
+    linear-gradient(45deg, #171e2c 25%, transparent 25%),
+    linear-gradient(-45deg, #171e2c 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #171e2c 75%),
+    linear-gradient(-45deg, transparent 75%, #171e2c 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+  .animate-overlay-slide,
+  .animate-overlay-wipe,
+  .animate-overlay-pop,
+  .animate-l3-slide-left,
+  .animate-l3-wipe-reveal,
+  .animate-l3-fade-up,
+  .l3-animated-sheen::after,
+  .l3-animated-emblem,
+  .l3-animated-sub,
+  .l3-animated-accent-glide,
+  .animate-priority-flash,
+  .animate-ticker-scroll,
+  .animate-ticker-scroll-reverse,
+  .animate-page-rise,
+  .animate-page-rise-delay,
+  .animate-stage-float {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

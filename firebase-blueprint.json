@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "LandingConfig": {
+      "title": "LandingConfig",
+      "description": "Editable landing page configuration managed by StreamChat administrators.",
+      "type": "object",
+      "properties": {
+        "heroEyebrow": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "heroSubtitle": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "primaryCtaLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "secondaryCtaLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "announcementBarText": { "type": "string", "maxLength": 180 },
+        "announcementBarEnabled": { "type": "boolean" },
+        "capabilitiesHeading": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "capabilitiesSubheading": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "capabilities": { "type": "array", "description": "Up to 6 core feature entries." },
+        "workflowHeading": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "workflowSubheading": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "securityHeading": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "securitySubheading": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "securityItems": { "type": "array", "description": "Up to 6 security & compliance highlights." },
+        "footerTagline": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "supportEmail": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": [
+        "heroEyebrow",
+        "heroTitle",
+        "heroSubtitle",
+        "primaryCtaLabel",
+        "secondaryCtaLabel",
+        "announcementBarText",
+        "announcementBarEnabled",
+        "capabilitiesHeading",
+        "capabilitiesSubheading",
+        "capabilities",
+        "workflowHeading",
+        "workflowSubheading",
+        "securityHeading",
+        "securitySubheading",
+        "securityItems",
+        "footerTagline",
+        "supportEmail",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "LegalPage": {
+      "title": "LegalPage",
+      "description": "Public privacy policy, terms and conditions, and security policy documents editable by admins.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "enum": ["privacy", "terms", "security"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 25000 },
+        "effectiveDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["slug", "title", "summary", "content", "effectiveDate", "updatedAt", "updatedBy"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Registered creator account profile with RBAC role and moderation status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "restricted", "blocked"] },
+        "statusReason": { "type": "string", "maxLength": 300 },
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "acceptedTerms": { "type": "boolean" },
+        "acceptedTermsAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "photoURL",
+        "role",
+        "status",
+        "statusReason",
+        "roomId",
+        "acceptedTerms",
+        "acceptedTermsAt",
+        "createdAt",
+        "updatedAt",
+        "lastLoginAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator directory entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "StudioRoomConfig": {
+      "title": "StudioRoomConfig",
+      "description": "Per-user StreamChat studio configuration editable by the active owner or an admin.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 48, "pattern": "^[a-z0-9_-]+$" },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16", "1:1", "4:5", "21:9"] },
+        "theme": {
+          "type": "string",
+          "enum": ["broadcast-pro", "editorial-light", "obsidian-glass", "studio-minimal", "cobalt-bold"]
+        },
+        "lowerThirdScale": { "type": "number" },
+        "bannerScale": { "type": "number" },
+        "tickerScale": { "type": "number" },
+        "tickerEnabled": { "type": "boolean" },
+        "chatDockEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "roomId",
+        "aspectRatio",
+        "theme",
+        "lowerThirdScale",
+        "bannerScale",
+        "tickerScale",
+        "tickerEnabled",
+        "chatDockEnabled",
+        "updatedAt"
+      ]
+    },
+    "BroadcastMessage": {
+      "title": "BroadcastMessage",
+      "description": "Global in-app announcement sent by an administrator to users.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "severity": { "type": "string", "enum": ["info", "warning", "urgent"] },
+        "targetAudience": { "type": "string", "enum": ["all", "active", "restricted"] },
+        "active": { "type": "boolean" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "body",
+        "severity",
+        "targetAudience",
+        "active",
+        "senderUid",
+        "senderName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DismissedNotice": {
+      "title": "DismissedNotice",
+      "description": "Tracks broadcast announcements dismissed by a user.",
+      "type": "object",
+      "properties": {
+        "dismissedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dismissedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct 1-on-1 or group chat conversation with invite link/code access.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "creatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inviteCode": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[A-Z0-9]+$" },
+        "inviteEnabled": { "type": "boolean" },
+        "maxMembers": { "type": "number" },
+        "memberUids": { "type": "array", "description": "Bounded list (1-50) of participant UIDs." },
+        "memberNames": { "type": "object", "description": "Display name lookup keyed by participant UID." },
+        "messageSeq": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "maxLength": 180 },
+        "lastMessageType": { "type": "string", "enum": ["text", "emoji", "sticker", "file", "voice", "system"] },
+        "lastMessageSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageSenderName": { "type": "string", "maxLength": 80 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "creatorUid",
+        "inviteCode",
+        "inviteEnabled",
+        "maxMembers",
+        "memberUids",
+        "memberNames",
+        "messageSeq",
+        "lastMessagePreview",
+        "lastMessageType",
+        "lastMessageSenderUid",
+        "lastMessageSenderName",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThreadMember": {
+      "title": "ChatThreadMember",
+      "description": "Participant membership record inside a direct or group chat thread.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["owner", "member"] },
+        "joinedWithCode": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[A-Z0-9]+$" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "photoURL", "role", "joinedWithCode", "joinedAt", "updatedAt"]
+    },
+    "ChatThreadMessage": {
+      "title": "ChatThreadMessage",
+      "description": "Rich message inside a direct or group chat (text, emoji, sticker, file, or voice note).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderPhoto": { "type": "string", "maxLength": 500 },
+        "kind": { "type": "string", "enum": ["text", "emoji", "sticker", "file", "voice", "system"] },
+        "text": { "type": "string", "maxLength": 2000 },
+        "stickerId": { "type": "string", "maxLength": 64 },
+        "stickerLabel": { "type": "string", "maxLength": 64 },
+        "attachmentUrl": { "type": "string", "maxLength": 512 },
+        "attachmentName": { "type": "string", "maxLength": 180 },
+        "attachmentMime": { "type": "string", "maxLength": 120 },
+        "attachmentSize": { "type": "number" },
+        "voiceDurationSec": { "type": "number" },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToPreview": { "type": "string", "maxLength": 160 },
+        "reactions": { "type": "object", "description": "Map of emoji to list of reacting UIDs." },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "threadId",
+        "senderUid",
+        "senderName",
+        "senderPhoto",
+        "kind",
+        "text",
+        "stickerId",
+        "stickerLabel",
+        "attachmentUrl",
+        "attachmentName",
+        "attachmentMime",
+        "attachmentSize",
+        "voiceDurationSec",
+        "replyToId",
+        "replyToPreview",
+        "reactions",
+        "deleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatInvite": {
+      "title": "ChatInvite",
+      "description": "Direct lookup record mapping an invite code to a chat thread (get-only, never listable).",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 6, "maxLength": 16, "pattern": "^[A-Z0-9]+$" },
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "creatorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "creatorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "threadId", "type", "title", "creatorUid", "creatorName", "active", "createdAt", "updatedAt"]
+    },
+    "UserChatMembership": {
+      "title": "UserChatMembership",
+      "description": "Per-user unread read cursor and mute state for a joined chat thread.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastReadSeq": { "type": "number" },
+        "muted": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "lastReadSeq", "muted", "joinedAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/landingConfig/{docId}": {
+      "schema": { "$ref": "#/entities/LandingConfig" },
+      "description": "Singleton public landing page configuration document at /landingConfig/main."
+    },
+    "/legalPages/{pageId}": {
+      "schema": { "$ref": "#/entities/LegalPage" },
+      "description": "Public legal & security documentation (privacy, terms, security)."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts and status/role metadata, private to owner or admin."
+    },
+    "/users/{uid}/dismissedNotices/{noticeId}": {
+      "schema": { "$ref": "#/entities/DismissedNotice" },
+      "description": "User dismissal state for admin broadcast announcements."
+    },
+    "/users/{uid}/chatMemberships/{threadId}": {
+      "schema": { "$ref": "#/entities/UserChatMembership" },
+      "description": "Private per-user read cursors and notification settings per joined chat thread."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role grant directory."
+    },
+    "/studioRooms/{uid}": {
+      "schema": { "$ref": "#/entities/StudioRoomConfig" },
+      "description": "User studio room preferences and overlay defaults controllable by owner or admin."
+    },
+    "/broadcastMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/BroadcastMessage" },
+      "description": "Admin in-app broadcast notices across all StreamChat users."
+    },
+    "/chatThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct 1-on-1 and group chat rooms accessible only to joined members."
+    },
+    "/chatThreads/{threadId}/members/{memberUid}": {
+      "schema": { "$ref": "#/entities/ChatThreadMember" },
+      "description": "Authoritative participant membership documents for a chat thread."
+    },
+    "/chatThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatThreadMessage" },
+      "description": "Direct/group chat messages supporting text, emojis, stickers, files, and voice notes."
+    },
+    "/chatInvites/{code}": {
+      "schema": { "$ref": "#/entities/ChatInvite" },
+      "description": "Unguessable invite code lookup (get-only, listing disabled) mapping invite codes to chat threads."
+    }
+  }
+}
